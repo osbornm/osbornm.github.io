@@ -1,49 +1,30 @@
 import type { MetadataRoute } from "next";
-import { getPosts } from "@/blogData";
+import { getPagingInfo, getPosts } from "@/blogData";
 import Bookshelf from "@/data/bookService";
-import { SITE_URL } from "@/data/site";
+import { shelfPath, SITE_URL } from "@/data/site";
 
 export const dynamic = "force-static";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const now = new Date();
-  const years = Bookshelf.getYearList();
-  const bookSlugs = Bookshelf.getBookSlugs();
-
-  const staticRoutes: MetadataRoute.Sitemap = [
-    { url: SITE_URL, lastModified: now, changeFrequency: "monthly", priority: 1 },
-    { url: `${SITE_URL}/books`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
-    { url: `${SITE_URL}/books/all`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
-    { url: `${SITE_URL}/talks`, lastModified: now, changeFrequency: "yearly", priority: 0.6 },
-    { url: `${SITE_URL}/blog`, lastModified: now, changeFrequency: "yearly", priority: 0.5 },
+  const posts = await getPosts();
+  const { pageCount } = await getPagingInfo();
+  const paths = [
+    "/",
+    "/about",
+    "/talks",
+    "/blog",
+    ...Array.from({ length: pageCount - 1 }, (_, i) => `/blog/${i + 2}`),
+    ...posts.map((post) => post.href),
+    "/books",
+    "/books/all",
+    ...Bookshelf.getYearList()
+      .map(shelfPath)
+      .filter((path) => path !== "/books"),
+    ...Bookshelf.getBookSlugs().map((slug) => `/books/${slug}`),
+    "/books/collections",
+    ...Bookshelf.getCuratedLists().map((list) => `/books/collections/${list.slug}`),
   ];
 
-  const yearRoutes: MetadataRoute.Sitemap = years.map((year) => ({
-    url: `${SITE_URL}/books/${year}`,
-    lastModified: now,
-    changeFrequency: "monthly" as const,
-    priority: 0.7,
-  }));
-
-  const bookRoutes: MetadataRoute.Sitemap = bookSlugs.map((slug) => ({
-    url: `${SITE_URL}/books/${slug}`,
-    lastModified: now,
-    changeFrequency: "yearly" as const,
-    priority: 0.6,
-  }));
-
-  let blogRoutes: MetadataRoute.Sitemap = [];
-  try {
-    const posts = await getPosts();
-    blogRoutes = posts.map((post) => ({
-      url: `${SITE_URL}/blog/post/${post.slug}`,
-      lastModified: post.date ? new Date(post.date) : now,
-      changeFrequency: "never" as const,
-      priority: 0.4,
-    }));
-  } catch {
-    // optional at build
-  }
-
-  return [...staticRoutes, ...yearRoutes, ...bookRoutes, ...blogRoutes];
+  // Build timestamps don't describe content changes. Omit lastmod until real edits are tracked.
+  return paths.map((path) => ({ url: new URL(path, SITE_URL).href }));
 }

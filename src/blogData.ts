@@ -5,14 +5,17 @@ import fs from "fs";
 export interface FrontMatter {
   title: string;
   date: string;
-  excerpt: string;
+  excerpt?: string;
+  description?: string;
+  image?: string;
 }
 
 export interface Post {
   rawFrontMatter: FrontMatter;
   title: string;
   date: string;
-  excerpt: string;
+  excerpt?: string;
+  description: string;
   fileName: string;
   slug: string;
   Component: FC;
@@ -35,8 +38,10 @@ async function getSortedPostsData() {
     return {
       rawFrontMatter,
       title: rawFrontMatter.title || slug,
-      date: rawFrontMatter.date,
+      // Archive dates have no timezone. Keep the original calendar date in every build.
+      date: rawFrontMatter.date.slice(0, 10),
       excerpt: rawFrontMatter.excerpt,
+      description: rawFrontMatter.description || rawFrontMatter.excerpt || rawFrontMatter.title,
       slug: slug,
       Component: post,
       fileName,

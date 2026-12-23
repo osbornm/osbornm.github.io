@@ -1,0 +1,98 @@
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 29%;
+  align-items: center;
+  gap: 7%;
+}
+.intro h1 { font-size: clamp(2.55rem, 5.35vw, 4.25rem); margin: .85rem 0 0 -.04em }
+.intro p + p { font-size: clamp(1rem, 1.52vw, 1.125rem) }
+:is(.intro, .section) p a {
+  color: var(--foreground);
+  text-decoration: underline;
+  text-decoration-color: #677789;
+}
+:is(.intro, .section) p a:hover { color: var(--accent); text-decoration-color: currentColor }
+.links { display: flex; flex-wrap: wrap; gap: .85rem 1.9rem; margin-top: 1.7rem }
+.links svg { width: 1em }
+.portrait {
+  position: relative;
+  width: 90%;
+  max-width: 17.5rem;
+  margin-inline: auto;
+  isolation: isolate;
+}
+.portrait::before {
+  content: "";
+  position: absolute;
+  inset: -6% -8% 28% 24%;
+  background: radial-gradient(circle, #65f2d26b 1px, transparent 1.3px) center / 12px 12px;
+  z-index: -1;
+}
+.portrait img { width: 100%; aspect-ratio: 1; border-radius: .4rem; background: #152234; object-fit: cover }
+.portrait figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55em;
+  margin-top: .95rem;
+  color: var(--sub);
+  font: 440 var(--mono-size)/1.5 var(--font-geist-mono), monospace;
+  white-space: nowrap;
+}
+.portrait svg { width: 1.15em; color: var(--accent) }
+.section {
+  border-top: 1px solid var(--line);
+  margin-top: clamp(2.75rem, 6vw, 5rem);
+  padding-top: clamp(2rem, 4.1vw, 3.25rem);
+  display: grid;
+  grid-template-columns: 23% 1fr;
+  gap: 2rem;
+}
+.work { padding-left: 1.75rem }
+.work li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 32% 1fr;
+  gap: 6%;
+}
+.work li:not(:last-child) { padding-bottom: 2.35rem }
+.work li::before, .work li::after {
+  content: "";
+  position: absolute;
+  left: -1.5rem;
+  top: .67rem;
+  width: .5rem;
+  height: .5rem;
+  background: #637391;
+  border-radius: 50%;
+}
+.work li:first-child::before { background: var(--accent); box-shadow: 0 0 .85em #65f2d280 }
+.work li::after { width: 1px; height: 100%; margin-left: .22rem; border-radius: 0; background: var(--line); z-index: -1 }
+.work li:last-child::after { display: none }
+.work h3 { font-size: 1.23rem; font-weight: 570; line-height: 1.35; letter-spacing: -.035em }
+.section p { color: var(--sub); line-height: 1.65; text-wrap: pretty }
+.work .role { font-size: .9rem; color: var(--dim); margin-top: .28rem; line-height: 1.45 }
+.speaking { max-width: 67ch; padding-left: 1.75rem }
+.speaking p { margin-bottom: 1.25rem }
+@media(max-width: 960px) {
+  .section { grid-template-columns: 1fr; gap: 1.8rem }
+  .speaking { padding-left: 0 }
+  .links { column-gap: 1.15rem }
+}
+@media(min-width: 600px) and (max-width: 720px) {
+  .intro { grid-template-columns: minmax(0, 1fr) 31%; gap: 5% }
+  .intro h1 { font-size: 6vw }
+  .portrait { width: 100% }
+  .portrait figcaption { font-size: .72rem }
+}
+@media(max-width: 599px) {
+  .intro { grid-template-columns: 1fr; gap: 2rem }
+  .portrait { max-width: 12rem }
+  .work li { grid-template-columns: 1fr; gap: .6rem }
+  .work li:not(:last-child) { padding-bottom: 1.8rem }
+  .links { gap: .8rem 1rem }
+}
+@media(max-width: 360px) {
+  .links { justify-content: space-between; column-gap: .45rem }
+  .links a { font-size: .72rem; gap: .3em }
+}

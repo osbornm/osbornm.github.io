@@ -51,6 +51,24 @@ description remain usable and display “Synopsis unavailable.”
 
 Run `npm test` for book identity, synopsis, and offline enrichment checks.
 
+## Search and sharing
+
+Run `npm run build:ci` and then `npm run check:seo` to inspect the static export.
+The Pages workflow runs the same check before upload. Keep permanent routes in
+`src/app/sitemap.ts`. Only the preferred version of each page belongs there.
+Use `description` in post front matter for the search snippet and an optional
+`image` path under `public` for a post-specific share image.
+
+The Pages build reads the optional GitHub Actions repository variables
+`GOOGLE_SITE_VERIFICATION` and `BING_SITE_VERIFICATION`. Each value should be the
+public verification meta tag's content, without any HTML. If ownership is already
+verified through DNS, the corresponding variable can stay unset. After deployment,
+check the canonical URLs for `/`, `/about`, and a post in Search Console, and
+submit `https://osbornm.com/sitemap.xml` to Google and Bing.
+
+The production domain is `osbornm.com`. GitHub Pages manages the certificate and
+the `www` redirect through the custom domain and DNS settings, outside this build.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

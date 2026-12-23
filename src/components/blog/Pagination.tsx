@@ -1,47 +1,43 @@
 import Link from "next/link";
+import { ArrowLeftIcon, ArrowRightIcon } from "@heroicons/react/24/outline";
 
-
-export async function Pagination({ currentPage, totalPages }: { currentPage: number, totalPages: number }) {
+export function Pagination({
+  currentPage,
+  totalPages,
+}: {
+  currentPage: number;
+  totalPages: number;
+}) {
   return (
-    <>
-      <div className="flex justify-center items-center p-4">
-        <nav className="inline-flex items-center p-1 rounded space-x-2">
-          {currentPage === 1 ? (
-            <span className="p-1 rounded border text-gray-500 border-gray-500" title="Currently on the first page.">
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="size-6">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18" />
-              </svg>
-            </span>
-          ) : (
-            <Link className="p-1 rounded border" href={currentPage === 2 ? "/blog" : `/blog/${currentPage - 1}`}>
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="size-6">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18" />
-              </svg>
-            </Link>
-          )}
-
-          <p className="text-xl">Page {currentPage} of {totalPages}</p>
-
-          {currentPage === totalPages ? (
-            <span className="p-1 rounded border text-gray-500 border-gray-500" title="Currently on the last page.">
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="size-6">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 19.5 21 12m0 0-7.5-7.5M21 12H3" />
-              </svg>
-            </span>
-          ) : (
-            <Link className="p-1 rounded border" href={`/blog/${currentPage + 1}`}>
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="size-6">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 19.5 21 12m0 0-7.5-7.5M21 12H3" />
-              </svg>
-            </Link>
-          )}
-        </nav>
-      </div>
-    </>
-
-
-
-
-
-  )
+    <nav
+      aria-label="Blog pages"
+      className="flex items-center justify-between gap-3 border-t border-[var(--line)] pt-6"
+    >
+      {currentPage > 1 ? (
+        <Link
+          aria-label="Previous page"
+          className="action"
+          href={currentPage === 2 ? "/blog" : `/blog/${currentPage - 1}`}
+        >
+          <ArrowLeftIcon />
+        </Link>
+      ) : (
+        <span className="action opacity-40">
+          <ArrowLeftIcon />
+        </span>
+      )}
+      <p className="eyebrow muted">
+        Page {currentPage} of {totalPages}
+      </p>
+      {currentPage < totalPages ? (
+        <Link aria-label="Next page" className="action" href={`/blog/${currentPage + 1}`}>
+          <ArrowRightIcon />
+        </Link>
+      ) : (
+        <span className="action opacity-40">
+          <ArrowRightIcon />
+        </span>
+      )}
+    </nav>
+  );
 }

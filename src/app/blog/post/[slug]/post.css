@@ -1,0 +1,38 @@
+.blog {
+  border-top: 1px solid var(--line);
+  margin-top: 2.25rem;
+  padding-top: 2rem;
+  color: #ced6e3;
+  font-size: clamp(1rem, 1.65vw, 1.125rem);
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+.blog :is(h1,h2,h3,h4,h5,h6) {
+  color: var(--foreground);
+  margin: 1.65em 0 .6em;
+  font-size: 1.1em;
+  letter-spacing: -.035em;
+  font-weight: 590;
+  line-height: 1.25;
+}
+.blog h1 { font-size: 2em }
+.blog h2 { font-size: 1.7em }
+.blog h3 { font-size: 1.4em }
+.blog h4 { font-size: 1.25em }
+.blog :is(p, ul, ol, blockquote, table, pre, iframe, hr) { margin-bottom: 1.2em }
+.blog :is(ul, ol) { padding-left: 1.35em; list-style: disc }
+.blog ol { list-style: decimal }
+.blog li { margin-block: .3em }
+.blog li p { margin: 0 }
+.blog li::marker { color: var(--accent) }
+.blog a { text-decoration: underline; color: var(--accent) }
+.blog a:hover { color: var(--foreground) }
+.blog blockquote { padding-left: 1em; border-left: 2px solid var(--accent); color: var(--sub) }
+.blog img { display: inline-block; max-height: 28rem; width: auto; height: auto; margin-block: .4em }
+.blog :is(table, iframe) { max-width: 100% }
+.blog table { display: block; overflow-x: auto }
+.blog :is(td,th) { padding: .45em .8em; border: 1px solid var(--line) }
+.blog code { font: .86em/1.6 var(--font-geist-mono), monospace }
+.blog :not(pre) > code { background: #1b2636; border-radius: .25em; padding: .12em .36em }
+.blog pre { border: 1px solid var(--line); border-radius: .4rem; overflow: auto; background: #0d1117 }
+.blog pre > code { display: block; padding: 1em }
