@@ -7,6 +7,7 @@
     "build": "BOOK_COVER_WRITE=1 npm run books:sync && npm run build:ci",
     "build:ci": "npm run lint && BOOK_REMOTE_ENRICHMENT=0 next build",
     "start": "next start",
+    "check:seo": "node --require ./scripts/register-typescript.cjs scripts/check-seo.cjs",
     "lint": "eslint .",
     "test": "node --require ./scripts/register-typescript.cjs --test tests/*.test.cjs",
     "books:sync": "BOOK_SYNOPSIS_WRITE=1 node --require ./scripts/register-typescript.cjs scripts/sync-book-synopses.cjs"
@@ -36,6 +37,7 @@
     "@types/react-dom": "^19.3.0",
     "eslint": "^10.17.0",
     "eslint-config-next": "16.5.3",
+    "htmlparser2": "10",
     "postcss": "^8",
     "tailwindcss": "^3.4.1",
     "typescript": "^5"

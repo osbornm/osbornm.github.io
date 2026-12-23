@@ -76,7 +76,12 @@ jobs:
       - name: Build with Next.js
         env:
           BASE_PATH: /osbornm
+          GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
+          BING_SITE_VERIFICATION: ${{ vars.BING_SITE_VERIFICATION }}
         run: ${{ steps.detect-package-manager.outputs.manager }} run build:ci
+
+      - name: Check exported SEO metadata and links
+        run: npm run check:seo
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

@@ -1,43 +1,52 @@
-import { getPostBySlug, getPosts } from "@/blogData"
-import "highlight.js/styles/github.css";
+import JsonLd from "@/components/JsonLd";
+import { pageMetadata, person } from "@/data/seo";
+import { SITE_NAME, SITE_URL } from "@/data/site";
+import { getPostBySlug, getPosts } from "@/blogData";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { ArrowLeftIcon } from "@heroicons/react/24/outline";
+import PostDate from "@/components/blog/PostDate";
+import "highlight.js/styles/github-dark.css";
+import "./post.css";
 
-
-export default async function Page({
-  params,
-}: {
-  params: Promise<{ slug: string }>
-}) {
-  const slug = (await params).slug
-  const data = await getPostBySlug(slug)
-  if (!data) {
-    // TODO: should redirect to a four-oh-four page
-    return <div>Not Found</div>
-  }
-
+export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
+  const slug = (await params).slug;
+  const data = await getPostBySlug(slug);
+  if (!data) notFound();
 
   return (
-    <>
-      <div className="relative isolate overflow-hidden py-8 lg:py-16">
-        <div className="mx-auto max-w-7xl px-10 lg:px-20">
-          <time className="flex mb-2">{new Date(data.date).toLocaleDateString("en-US", {
-            year: "numeric",
-            month: "long",
-            day: "numeric",
-          })}</time>
-          <div className="mx-auto max-w-4xl lg:mx-0">
-            <h2 className="text-3xl font-semibold tracking-tight text-white sm:text-5xl">{data.title}</h2>
-            <p className="mt-8 text-lg font-medium text-pretty text-gray-300 sm:text-xl/8 md:line-clamp-4">
-              {data.excerpt}
-            </p>
-
+    <main className="wrap page">
+      <JsonLd
+        data={{
+          "@type": "BlogPosting",
+          headline: data.title,
+          description: data.description,
+          url: SITE_URL + data.href,
+          mainEntityOfPage: SITE_URL + data.href,
+          datePublished: data.date,
+          author: { "@type": "Person", "@id": person["@id"], name: SITE_NAME, url: person.url },
+          image: data.rawFrontMatter.image && new URL(data.rawFrontMatter.image, SITE_URL).href,
+        }}
+      />
+      <article className="mx-auto max-w-3xl">
+        <Link href="/blog" className="text-link back-link">
+          <ArrowLeftIcon /> Blog
+        </Link>
+        <header>
+          <div className="eyebrow flex flex-wrap items-center gap-x-3">
+            <Link href="/about">{SITE_NAME}</Link>
+            <span aria-hidden="true">·</span>
+            <PostDate date={data.date} />
           </div>
+          <h1 className="display-title mt-3">{data.title}</h1>
+          {data.excerpt && <p className="page-lead">{data.excerpt}</p>}
+        </header>
+        <div className="blog">
+          <data.Component />
         </div>
-      </div>
-      <hr className="mx-10 lg:mx-20 mb-10" />
-      <main className="mx-auto max-w-7xl px-10 lg:px-20 blog">
-        <data.Component />
-      </main>
-    </>)
+      </article>
+    </main>
+  );
 }
 
 export async function generateStaticParams() {
@@ -47,10 +56,17 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
-  const slug = (await params).slug
-  const { rawFrontMatter: frontmatter } = await getPostBySlug(slug) || { rawFrontMatter: { title: 'Not Found' } }
-  return {
-    title: frontmatter.title,
-  }
-}
+  const slug = (await params).slug;
+  const post = await getPostBySlug(slug);
+  if (!post) notFound();
 
+  return pageMetadata({
+    path: post.href,
+    title: post.title,
+    description: post.description,
+    published: post.date,
+    image: post.rawFrontMatter.image
+      ? { url: new URL(post.rawFrontMatter.image, SITE_URL).href, alt: post.title }
+      : undefined,
+  });
+}
