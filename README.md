@@ -69,6 +69,12 @@ submit `https://osbornm.com/sitemap.xml` to Google and Bing.
 The production domain is `osbornm.com`. GitHub Pages manages the certificate and
 the `www` redirect through the custom domain and DNS settings, outside this build.
 
+To track name searches after a change to `/about`, open the Search Console
+Performance report and use the **Query → Custom (regex)** filter
+`\bmatt(hew)? osborne?\b`. This includes both spellings with or without terms
+like "Hyphen AI" or "Fargo". Compare clicks, impressions and average position
+by query for the 28 days before and after the update.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

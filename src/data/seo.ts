@@ -5,6 +5,8 @@ export const person = {
   "@type": "Person",
   "@id": `${SITE_URL}/#person`,
   name: SITE_NAME,
+  givenName: "Matthew",
+  familyName: "Osborn",
   alternateName: ["Matthew M. Osborn", "osbornm"],
   url: `${SITE_URL}/about`,
   image: defaultOgImage.url,
