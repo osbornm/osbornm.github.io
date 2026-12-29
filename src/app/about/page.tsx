@@ -7,7 +7,7 @@ import styles from "./about.module.css";
 
 const title = "About Matthew Osborn | Co-Founder of Hyphen AI";
 const description =
-  "Matthew Osborn’s work in developer tools, cloud computing, live streaming, and solar energy, from ASP.NET and NuGet at Microsoft to co-founding Hyphen AI.";
+  "Matthew Osborn is a software engineer in Fargo, North Dakota, and a co-founder of Hyphen AI. At Microsoft, he worked on ASP.NET and NuGet.";
 export const metadata = pageMetadata({ path: "/about", title, description, profile: true });
 
 const work = [
@@ -106,8 +106,8 @@ export default function About() {
             <span>.</span>
           </h1>
           <p className="page-lead">
-            I’m a co-founder of <a href="https://hyphen.ai">Hyphen AI</a>, where I build tools that
-            help developers ship software and keep it running.
+            I’m a software engineer and co-founder of <a href="https://hyphen.ai">Hyphen AI</a>.
+            I build tools that help developers ship software and keep it running.
           </p>
           <p className="page-lead">
             My first job at Microsoft was testing ASP.NET. I started a podcast about testing with
@@ -155,7 +155,7 @@ export default function About() {
       </section>
       <section className={styles.section}>
         <h2 className="subheading">Talks &amp; interviews</h2>
-        <div className={styles.speaking}>
+        <div className={styles.prose}>
           <p>
             I’ve spoken about{" "}
             <Link href="/blog/post/2011-09-15-asp-net-4-5-loves-html5-css3-amp-javascript">
@@ -180,6 +180,13 @@ export default function About() {
             Talks and slide decks <ArrowRightIcon />
           </Link>
         </div>
+      </section>
+      <section id="spelling" className={styles.section}>
+        <h2 className="subheading">A note on spelling</h2>
+        <p className={styles.prose}>
+          If you searched for Matthew Osborne or Matt Osborne, you’re in the right place.
+          I spell my last name <strong>Osborn</strong>, without the final <em>e</em>.
+        </p>
       </section>
     </main>
   );

@@ -77,6 +77,15 @@ for (const file of files) {
     const profile = schemas.find((s) => s["@type"] === "ProfilePage");
     assert.equal(profile?.mainEntity.name, SITE_NAME);
     assert.equal(profile.mainEntity.url, url);
+    const { givenName, familyName, alternateName } = profile.mainEntity;
+    assert.equal(`${givenName} ${familyName}`, SITE_NAME);
+    // Keep search misspellings in the visible clarification, out of the profile's aliases.
+    const note = DomUtils.getElementById("spelling", doc);
+    assert.ok(note, "Missing About page spelling note");
+    const text = DomUtils.textContent(note).replace(/\s+/g, " ");
+    assert.match(text, /\bMatthew Osborne\b/);
+    assert.match(text, /\bOsborn\b/);
+    for (const alias of alternateName) assert.doesNotMatch(alias, /\bOsborne\b/i);
   }
   if (route.startsWith("/blog/post/")) {
     const post = schemas.find((s) => s["@type"] === "BlogPosting");

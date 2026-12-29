@@ -72,11 +72,13 @@
 .work h3 { font-size: 1.23rem; font-weight: 570; line-height: 1.35; letter-spacing: -.035em }
 .section p { color: var(--sub); line-height: 1.65; text-wrap: pretty }
 .work .role { font-size: .9rem; color: var(--dim); margin-top: .28rem; line-height: 1.45 }
-.speaking { max-width: 67ch; padding-left: 1.75rem }
-.speaking p { margin-bottom: 1.25rem }
+.prose { max-width: 67ch; padding-left: 1.75rem }
+.prose p { margin-bottom: 1.25rem }
+.section > p { text-wrap: balance }
+.prose strong { color: var(--foreground); font-weight: 600 }
 @media(max-width: 960px) {
   .section { grid-template-columns: 1fr; gap: 1.8rem }
-  .speaking { padding-left: 0 }
+  .prose { padding-left: 0 }
   .links { column-gap: 1.15rem }
 }
 @media(min-width: 600px) and (max-width: 720px) {
